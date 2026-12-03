@@ -1,0 +1,411 @@
+{
+  "logoSha256": "6a5b07c1d33d2910eb9fe1c8549874a004d13a0e75d9b30a7cfdc255c586a83d",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "generate_video",
+      "input": {
+        "prompt": "A quiet lake",
+        "model": "doubao-seedance-2-0-mini-260615",
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generateAudio": false
+      },
+      "route": "/seedance/videos",
+      "request": {
+        "model": "doubao-seedance-2-0-mini-260615",
+        "content": [
+          {
+            "type": "text",
+            "text": "A quiet lake"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generate_audio": false,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "sd-fixture-original"
+        }
+      },
+      "expected": {
+        "task_id": "sd-fixture-original",
+        "status": "pending",
+        "success": false
+      },
+      "error": null
+    },
+    {
+      "name": "pending_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-fixture-original"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-fixture-original"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-fixture-original",
+          "trace_id": "fixture-trace",
+          "finished_at": null,
+          "response": {
+            "success": true,
+            "task_id": "sd-fixture-original",
+            "data": {
+              "status": "succeeded",
+              "video_url": "https://example.test/preview.mp4"
+            }
+          }
+        }
+      },
+      "expected": {
+        "task_id": "sd-fixture-original",
+        "status": "pending",
+        "success": false,
+        "trace_id": "fixture-trace",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-fixture-original"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-fixture-original"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-fixture-original",
+          "trace_id": "fixture-trace",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "task_id": "sd-fixture-original",
+            "trace_id": "fixture-trace",
+            "data": {
+              "task_id": "provider-job",
+              "status": "succeeded",
+              "video_url": "https://example.test/final.mp4"
+            }
+          }
+        }
+      },
+      "expected": {
+        "task_id": "sd-fixture-original",
+        "status": "succeeded",
+        "success": true,
+        "trace_id": "fixture-trace",
+        "media_urls": [
+          "https://example.test/final.mp4"
+        ],
+        "result": {
+          "success": true,
+          "task_id": "sd-fixture-original",
+          "trace_id": "fixture-trace",
+          "data": {
+            "task_id": "provider-job",
+            "status": "succeeded",
+            "video_url": "https://example.test/final.mp4"
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "missing_finish_time",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-no-finish"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-no-finish"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-no-finish",
+          "response": {
+            "status": "succeeded",
+            "video_url": "https://example.test/preview.mp4"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "sd-no-finish",
+        "status": "pending",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "finished_without_video",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-no-video"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-no-video"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-no-video",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "data": {}
+          }
+        }
+      },
+      "expected": {
+        "task_id": "sd-no-video",
+        "status": "failed",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "failed_task",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-failed"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-failed"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-failed",
+          "finished_at": 12345,
+          "response": {
+            "success": false,
+            "task_id": "sd-failed",
+            "error": {
+              "message": "fixture private"
+            },
+            "video_url": "https://example.test/preview.mp4"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "sd-failed",
+        "status": "failed",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {
+          "success": false,
+          "task_id": "sd-failed",
+          "error": "Task failed; inspect its task or trace ID."
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "mismatched_task",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-exact"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-exact"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-wrong",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "task_id": "sd-fixture-original",
+            "trace_id": "fixture-trace",
+            "data": {
+              "task_id": "provider-job",
+              "status": "succeeded",
+              "video_url": "https://example.test/final.mp4"
+            }
+          }
+        }
+      },
+      "expected": null,
+      "error": "matching task"
+    },
+    {
+      "name": "mismatched_response",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-exact2"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-exact2"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-exact2",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "task_id": "sd-wrong",
+            "data": {
+              "video_url": "https://example.test/final.mp4"
+            }
+          }
+        }
+      },
+      "expected": null,
+      "error": "original task"
+    },
+    {
+      "name": "mismatched_trace",
+      "action": "get_task",
+      "input": {
+        "taskId": "sd-exact3"
+      },
+      "route": "/seedance/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "sd-exact3"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "sd-exact3",
+          "finished_at": 12345,
+          "trace_id": "one",
+          "response": {
+            "success": true,
+            "task_id": "sd-exact3",
+            "trace_id": "two",
+            "data": {
+              "video_url": "https://example.test/final.mp4"
+            }
+          }
+        }
+      },
+      "expected": null,
+      "error": "task trace"
+    },
+    {
+      "name": "rate_limit_once",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Rate limit fixture",
+        "model": "doubao-seedance-2-0-mini-260615",
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generateAudio": false
+      },
+      "route": "/seedance/videos",
+      "request": {
+        "model": "doubao-seedance-2-0-mini-260615",
+        "content": [
+          {
+            "type": "text",
+            "text": "Rate limit fixture"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generate_audio": false,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture private"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "missing_task_id",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Missing task fixture",
+        "model": "doubao-seedance-2-0-mini-260615",
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generateAudio": false
+      },
+      "route": "/seedance/videos",
+      "request": {
+        "model": "doubao-seedance-2-0-mini-260615",
+        "content": [
+          {
+            "type": "text",
+            "text": "Missing task fixture"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generate_audio": false,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "request history"
+    },
+    {
+      "name": "empty_prompt",
+      "action": "generate_video",
+      "input": {
+        "prompt": " ",
+        "model": "doubao-seedance-2-0-mini-260615",
+        "resolution": "480p",
+        "duration": 4,
+        "ratio": "16:9",
+        "generateAudio": false
+      },
+      "route": "/seedance/videos",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "video description"
+    }
+  ]
+}
