@@ -23,7 +23,7 @@ export const getTask = createAction({
     const response = await seedanceClient.post({
       token: context.auth.secret_text,
       path: '/seedance/tasks',
-      body: { id: taskId },
+      body: { action: 'retrieve', id: taskId },
     });
     return seedanceClient.normalizeTask({ body: response, taskId });
   },
