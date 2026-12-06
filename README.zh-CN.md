@@ -2,11 +2,11 @@
 
 通过 Ace Data Cloud 创建 Seedance 文生视频任务，并按**同一个任务 ID**查询结果。Piece 提供 **Create Seedance video task** 与 **Get Seedance task** 两个动作。拿到任务 ID 不代表视频已经完成。[English](README.md)
 
-**分发方式：**在 Activepieces 实例中将 `@acedatacloud/piece-seedance`（本源码目标为 `0.1.6`，已发布版本请查看 npm） 作为自定义 Piece 安装。公开 npm 包不会自动进入 Activepieces 共享目录。
+**分发方式：**在 Activepieces 实例中将 `@acedatacloud/piece-seedance`（本源码目标为 `0.1.7`，已发布版本请查看 npm） 作为自定义 Piece 安装。公开 npm 包不会自动进入 Activepieces 共享目录。
 
 ## 安装与连接
 
-Activepieces 0.92.2+ 中进入 **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**，填写 `@acedatacloud/piece-seedance` 和已发布版本（本次目标为 `0.1.6`）。在流程中搜索 **Seedance**，核对 Logo 和两个动作。
+Activepieces 0.92.2+ 中进入 **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**，填写 `@acedatacloud/piece-seedance` 和已发布版本（本次目标为 `0.1.7`）。在流程中搜索 **Seedance**，核对 Logo 和两个动作。
 
 1. 在 [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) 注册或登录。页面会自动准备好**通用应用**卡片。若卡片尚无 Key，请先选择**创建 API Key**。
 2. 使用**通用应用**卡片，并确认账号具备 **Seedance** 权限。通用 Key 可访问账号已获授权的服务；专用 Key 仅限对应服务。
@@ -44,7 +44,7 @@ API 请求验证 HTTPS 证书，且仅访问 `api.acedata.cloud`。网络失败�
 ## 图文配置参考
 
 ![复制 Key 或管理密钥：真实脱敏 Ace 控制台](docs/screenshots/get-api-key-en.png)
-![创建独立 Key：真实脱敏 Ace 控制台](docs/screenshots/create-api-key-en.png)
+
 ![官方 Activepieces 通用安装弹窗](docs/screenshots/install-piece.png)
 
 2026-10-18 复用的真实/官方参考图，[固定来源与边界](docs/screenshots/onboarding-source.json)保留。安装图不是本 Piece 已被官方共享目录收录的证明。管理员安装后按服务名搜索并核对 **Seedance** 和已安装的 `@acedatacloud/piece-seedance` 包；Key 只放动作连接。源码 PR、npm 发版、官方目录收录与真实首用分别验收。
